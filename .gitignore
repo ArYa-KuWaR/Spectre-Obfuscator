@@ -1,0 +1,17 @@
+# Build directories
+plugin/build/
+tool/build/
+
+# Generated binaries
+*_program
+*_obfuscated*
+test_bogus
+bcf_only_program
+final_program_fixed
+
+# Intermediate files
+*.ll
+*.o
+*.so
+report.txt
+temp_report.txt

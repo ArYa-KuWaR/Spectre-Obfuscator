@@ -1,9 +1,8 @@
-#include "MyObfuscator.h" // Include our new header
+#include "MyObfuscator.h"
 #include "llvm/Passes/PassBuilder.h"
 
 using namespace llvm;
 
-// The central registration function for the entire plugin.
 extern "C" LLVM_ATTRIBUTE_WEAK ::llvm::PassPluginLibraryInfo
 llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION, "MyObfuscator", "v0.1",
@@ -17,6 +16,10 @@ llvmGetPassPluginInfo() {
                   }
                   if (Name == "bcf") {
                     MPM.addPass(createModuleToFunctionPassAdaptor(BCFPass()));
+                    return true;
+                  }
+                  if (Name == "bogus-code") {
+                    MPM.addPass(createModuleToFunctionPassAdaptor(BogusCodeInsertionPass()));
                     return true;
                   }
                   return false;

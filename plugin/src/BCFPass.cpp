@@ -15,6 +15,9 @@ PreservedAnalyses BCFPass::run(Function &F, FunctionAnalysisManager &AM) {
   if (F.getName() == "decryptString" || F.size() <= 1) {
     return PreservedAnalyses::all();
   }
+
+  int blocksObfuscated = 0; // <-- ADD THIS COUNTER
+
   std::vector<BasicBlock*> candidates;
   for (BasicBlock &BB : F) {
     if (BB.size() > 1 && BB.getTerminator()->getNumSuccessors() == 1) {
@@ -40,6 +43,11 @@ PreservedAnalyses BCFPass::run(Function &F, FunctionAnalysisManager &AM) {
   Value* junk1 = bogusBuilder.CreateAdd(ConstantInt::get(Type::getInt32Ty(Ctx), 1), ConstantInt::get(Type::getInt32Ty(Ctx), 1));
   bogusBuilder.CreateSub(junk1, ConstantInt::get(Type::getInt32Ty(Ctx), 1));
   bogusBuilder.CreateBr(newBlock);
+
+  blocksObfuscated++; // <-- INCREMENT THE COUNTER
+
   errs() << "Applied BCF to function: " << F.getName() << "\n";
+  errs() << "REPORT:BCF_BLOCKS_ADDED=" << blocksObfuscated << "\n"; // <-- ADD THIS
+
   return PreservedAnalyses::none();
 }
