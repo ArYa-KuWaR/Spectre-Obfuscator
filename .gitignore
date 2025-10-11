@@ -15,3 +15,9 @@ final_program_fixed
 *.so
 report.txt
 temp_report.txt
+
+# Test executables
+test_*
+*.exe
+*.cycle*.ll
+*.o
